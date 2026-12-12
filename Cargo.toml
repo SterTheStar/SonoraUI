@@ -1,0 +1,77 @@
+[workspace]
+resolver = "3"
+members = ["crates/ui", "crates/icons", "crates/i18n", "crates/embed"]
+
+[workspace.package]
+version = "0.53.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/sonorahq/sonora"
+
+[workspace.dependencies]
+embed = { path = "crates/embed" }
+i18n = { path = "crates/i18n" }
+icons = { path = "crates/icons" }
+
+anyhow = "1.0"
+ashpd = { version = "0.13", default-features = false, features = [
+    "async-io",
+    "background",
+    "inhibit",
+    "settings",
+] }
+fast_image_resize = { version = "6.2", default-features = false, features = ["image"] }
+fluent-bundle = "0.16"
+futures = "0.3"
+gpui = { git = "https://github.com/sonorahq/gpui", rev = "c208660a094818e9c0e9aca8c9611568fc939ad3" }
+gpui_platform = { git = "https://github.com/sonorahq/gpui", rev = "c208660a094818e9c0e9aca8c9611568fc939ad3", features = [
+    "font-kit",
+    "wayland",
+    "x11",
+] }
+image = { version = "0.25", default-features = false, features = [
+    "jpeg",
+    "png",
+    "webp",
+] }
+log = "0.4"
+objc2-app-kit = { version = "0.3", default-features = false, features = [
+    "std",
+    "NSAccessibility",
+    "NSApplication",
+    "NSMenu",
+    "NSMenuItem",
+    "NSResponder",
+    "NSRunningApplication",
+    "NSStatusItem",
+    "NSWorkspace",
+] }
+qrcodegen = "1"
+serde = { version = "1.0", features = ["derive", "rc"] }
+sys-locale = "0.3"
+unic-langid = { version = "0.9", features = ["macros"] }
+unicode-bidi = "0.3"
+unicode-segmentation = "1.13"
+windows-sys = { version = "0.61", features = [
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[workspace.lints.clippy]
+redundant_clone = "warn"
+needless_collect = "warn"
+dbg_macro = "warn"
+empty_drop = "warn"
+cloned_instead_of_copied = "warn"
+flat_map_option = "warn"
+inefficient_to_string = "warn"
+set_contains_or_insert = "warn"
+branches_sharing_code = "warn"
+collection_is_never_read = "warn"
+large_stack_frames = "warn"
+or_fun_call = "warn"
+large_types_passed_by_value = "warn"
